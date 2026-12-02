@@ -1,0 +1,147 @@
+<header class="site-header">
+  <div class="container">
+    <h1 class="logo-title">Акустична варта</h1>
+    <p class="logo-slogan">
+      Тиша сьогодні — комфорт завтра • Львів
+    </p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero-section">
+
+    <div class="hero-content">
+      <h2 class="hero-heading">
+        Професійний акустичний моніторинг
+      </h2>
+
+      <p class="hero-desc">
+        Вимірюємо рівень шумового навантаження у Львові.
+        Аналізуємо роботу датчиків та контролюємо
+        рівень акустичного забруднення.
+      </p>
+    </div>
+
+    <div class="hero-media">
+      <img
+        src="/images/2_lab_header.png"
+        alt="Акустична варта"
+        class="hero-img"
+      />
+    </div>
+
+  </section>
+
+  <section class="active-sensors">
+
+    <h2>Активні сенсори</h2>
+
+    <p class="section-subtitle">
+      Список датчиків міського шуму
+    </p>
+
+    <div class="sensor-form">
+
+      <input
+        type="text"
+        placeholder="Назва датчика"
+        [(ngModel)]="newName"
+      >
+
+      <input
+        type="text"
+        placeholder="Район"
+        [(ngModel)]="newDistrict"
+      >
+
+      <input
+        type="number"
+        placeholder="Рівень шуму, дБ"
+        [(ngModel)]="newNoiseLevel"
+      >
+
+      <button
+        type="button"
+        (click)="addSensor()"
+      >
+        Додати датчик
+      </button>
+
+    </div>
+
+    <div class="sensor-list">
+
+      @for (sensor of sensors; track sensor.id) {
+
+      <article
+        class="sensor-card"
+        [class.inactive]="sensor.status === 'inactive'"
+      >
+
+        <div class="sensor-header">
+
+          <h3>{{ sensor.name }}</h3>
+
+          <span
+            class="sensor-status"
+            [class.active]="sensor.status === 'active'"
+            [class.inactive-status]="sensor.status === 'inactive'"
+          >
+            {{ sensor.status }}
+          </span>
+
+        </div>
+
+        <div class="sensor-info">
+
+          <p>
+            📍 Район:
+            <strong>{{ sensor.district }}</strong>
+          </p>
+
+          <p>
+            🔊 Шум:
+            <strong>{{ sensor.noiseLevel }} дБ</strong>
+          </p>
+
+          <p>
+            🆔 Датчик №{{ sensor.id }}
+          </p>
+
+        </div>
+
+        <div class="actions">
+
+          <button
+            type="button"
+            (click)="toggleStatus(sensor.id)"
+          >
+            Змінити статус
+          </button>
+
+          <button
+            type="button"
+            class="delete-button"
+            (click)="deleteSensor(sensor.id)"
+          >
+            Видалити
+          </button>
+
+        </div>
+
+      </article>
+
+      } @empty {
+
+      <div class="empty-message">
+        Датчиків поки немає
+      </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</main>
