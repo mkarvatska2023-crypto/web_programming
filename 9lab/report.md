@@ -1,4 +1,4 @@
-```markdown
+
 # Лабораторна робота №9: Створення простого Angular-застосунку («Todo list»)
 
 **Проєкт:** Акустична варта (`acoustic-watch`)  
@@ -13,7 +13,7 @@
    ```bash
    ng new acoustic-watch --routing=false --style=css --skip-tests
 
-```
+
 
 3. Запущено локальний сервер розробки командою `ng serve` для перевірки початкового шаблону в браузері.
 
